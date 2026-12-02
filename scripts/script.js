@@ -1,3 +1,9 @@
+document.getElementById('btn').addEventListener('click', async () => {
+  const response = await fetch('/api/message');
+  const data = await response.json();
+
+  document.getElementById('output').textContent = data.text;
+});
 function initResizeElement(classr) {
   var popups = document.getElementsByClassName(classr);
   var element = null;
@@ -107,6 +113,7 @@ function initResizeElementWidthOnly(classr) {
     document.documentElement.removeEventListener("mouseup", stopDrag, false);
   }
 }
+
 // TESTING
 function tabWork() {
   const tabs = document.querySelectorAll("menu[role=tablist]");
@@ -158,7 +165,6 @@ function loadFile(filePath) {
 // WINDOW TYPES
 
 var credits = loadFile("Windows/credits.html")
-console.log(credits)
 var about = loadFile("Windows/about.html")
 var emailAttach = loadFile("Windows/emailAttach.html")
 
@@ -190,7 +196,6 @@ function createNewWindow(windowType) {
 }
 function openFile(path, ext) {
   if (ext == "img"){
-    console.log(path)
     return `<div class="window active noselect resizableWidth draggable glass" style="width:500px;">
     <div class="title-bar draghandle">
       <div class="title-bar-text">Image Viewer - ${path}</div>
@@ -202,21 +207,22 @@ function openFile(path, ext) {
     </div>
     <div class="window-body" style="justify-content:center;text-align:center;">
     <ul role="menubar" class="can-hover">
+
   <li role="menuitem" tabindex="0" aria-haspopup="true">
-    File
+    File ▾
     <ul role="menu">
       <li role="menuitem">
-        <a href="#menubar">
-          Delete <span>Del</span>
-        </a>
+        <img src="images/icons/menubar/Delete.bmp" style="width:16px;height:16px;"/>
+        <a href="#menubar">Delete <span>Del</span></a>
       </li>
       <li role="menuitem" class="has-divider">
-        <a href="${path}" download>
+        <a href="${path}">
           Make a Copy... <span></span>
         </a>
       </li>
       <li role="menuitem" class="has-divider">
-        <a href="${path}">
+        <a href="${path} download">
+          <img src="images/icons/menubar/Copy.bmp" style="width:16px;height:16px;"/>
           Copy <span>Ctrl+C</span>
         </a>
       </li>
@@ -230,24 +236,25 @@ function openFile(path, ext) {
   </li>
 
   <li role="menuitem" tabindex="0" aria-haspopup="true">
-    Print
+    Print ▾
     <ul role="menu">
       <li role="menuitem"><a href="#menubar">Print... <span>Crtl+P</span></a></li>
       <li role="menuitem"><a href="#menubar">Order Prints...</a></li>
     </ul>
   </li>
 
-  <li role="menuitem" onclick="createNewWindow(emailAttach);" tabindex="0" aria-haspopup="false">E-Mail</li>
+  <li role="menuitem" onclick="createNewWindow(emailAttach);" tabindex="0" aria-haspopup="false">
+    E-Mail
+  </li>
 
   <li role="menuitem" tabindex="0" aria-haspopup="true">
-    Burn
+    Burn ▾
     <ul role="menu">
-      <li role="menuitem"><a href="#menubar">View Help</a></li>
-      <li role="menuitem"><a href="#menubar">About</a></li>
+      <li role="menuitem"><a href="#menubar">Data Disc...</a></li>
     </ul>
   </li>
   <li role="menuitem" tabindex="0" aria-haspopup="true">
-    Open
+    Open ▾
     <ul role="menu">
       <li role="menuitem"><a href="#menubar">View Help</a></li>
       <li role="menuitem"><a href="#menubar">About</a></li>

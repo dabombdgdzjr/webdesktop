@@ -12,7 +12,7 @@ p {
   cursor: url('/cursors/beam_r.cur'),auto;
 }
 body {
-  background: url("/C:/wallpapers/windows7wall.jpg") no-repeat center center fixed; 
+  background: url("/C/wallpapers/windows7wall.jpg") no-repeat center center fixed; 
   -webkit-background-size: cover;
   -moz-background-size: cover;
   -o-background-size: cover;
