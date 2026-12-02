@@ -1,0 +1,1 @@
+echo iterator_count(new DirectoryIterator('/C/photos'));
