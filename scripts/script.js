@@ -1,9 +1,4 @@
-document.getElementById('btn').addEventListener('click', async () => {
-  const response = await fetch('/api/message');
-  const data = await response.json();
 
-  document.getElementById('output').textContent = data.text;
-});
 function initResizeElement(classr) {
   var popups = document.getElementsByClassName(classr);
   var element = null;
@@ -269,6 +264,7 @@ function openFile(path, ext) {
     return `<div c`
   }
 }
+createNewWindow(about);
 /*
 <div class="window noselect draggable resizableWidth active">
       <div class="title-bar draghandle"><div class="title-bar-text">Image Viewer - ${path}</div><div class="title-bar-controls">
